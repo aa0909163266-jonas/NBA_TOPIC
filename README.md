@@ -2,6 +2,10 @@
 
 An independent sports analytics pipeline using public NBA play-by-play and shot-chart data (`nba_api`) to model **Expected Shot Value (ESV)** under the observed assist-to-shot network via canonical absorbing Markov chains, paired with separate **PageRank** network centrality analysis and constrained exact enumeration for model-recommended lineups.
 
+## Final Whitepaper (English)
+- [NBA_Tactical_Offense_Whitepaper_EN.pdf](01_Final_Deliverables/NBA_Tactical_Offense_Whitepaper_EN.pdf) (6-page A4 academic whitepaper, recommended for browser viewing)
+- [NBA_Tactical_Offense_Whitepaper_EN.docx](01_Final_Deliverables/NBA_Tactical_Offense_Whitepaper_EN.docx) (Microsoft Word source)
+
 ## Core Modules
 - `0_main_launcher.py` — Unified CLI launcher for the full 3-team (Nuggets, Warriors, Celtics) pipeline.
 - `1_data_pipeline.py` — Public NBA API ingestion (`PlayByPlayV3`, `ShotChartDetail`, `TeamDashLineups`), 14-zone polar spatial discretization, and composite-key `(Game_ID, Event_Num)` assist-to-shot joining.
