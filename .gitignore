@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Word temporary lock files & personal notes
+~$*
+*日記*.docx
+*筆記*.docx
+
+# OS junk
+.DS_Store
+Thumbs.db

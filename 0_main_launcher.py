@@ -11,7 +11,7 @@ sys.path.append('.')
 
 def main():
     print("\n" + "="*60)
-    print(" 🏀 歡迎來到 NBA 馬可夫鏈預期球權價值 (EPV) 與圖論分析系統 🏀 ")
+    print(" 🏀 歡迎來到 NBA 馬可夫鏈戰術期望得分 (ESV) 與圖論分析系統 🏀 ")
     print("="*60 + "\n")
     
     # 動態載入我們寫好的三大模組
@@ -90,8 +90,8 @@ def main():
             questionary.Choice("4. [清理] PBP 文本 NLP 解析與雙表合併", checked=True),
             questionary.Choice("5. [建模] 建構馬可夫轉移矩陣 (Q-Matrix)", checked=True),
             questionary.Choice("6. [建模] 空間期望值 (EV) 引擎", checked=True),
-            questionary.Choice("7. [運算] 馬可夫 EPV 核心解算器", checked=True),
-            questionary.Choice("8. [分析] 雙人化學效應分析與最佳五人", checked=True),
+            questionary.Choice("7. [運算] 馬可夫 ESV 核心解算器 (Expected Shot Value)", checked=True),
+            questionary.Choice("8. [分析] 雙人化學效應分析與模型推薦五人", checked=True),
             questionary.Choice("9. [圖論] 戰術網路拓撲圖與 PageRank 中心性", checked=True)
         ]
     ).ask()

@@ -71,8 +71,118 @@ def run_test_shot_chart():
     except Exception as e:
         print(f"抓取失敗：{e}")
 
+# =====================================================================
+# [學術解析] run_frequency_correlation_test: 傳球頻率與進攻期望關聯度檢定模組
+# 目的：檢定單場戰術傳球/助攻頻率 (Passing & Assist Frequency) 與全隊得分 (PTS) 之關聯程度。
+# 產出：皮爾森相關係數 (Pearson r)、p-value 統計顯著性與樣本數 N。
+# =====================================================================
+def run_frequency_correlation_test(db_name="nba_master.db", season_id="22023"):
+    import sqlite3
+    from scipy import stats
+    
+    print("\n=======================================================")
+    print(f"[STATISTICAL HYPOTHESIS TEST] Passing Frequency vs PTS (Season: {season_id})")
+    print("=======================================================")
+    teams = ['nuggets', 'warriors', 'celtics']
+    
+    try:
+        with sqlite3.connect(db_name) as conn:
+            for team in teams:
+                try:
+                    game_ids = pd.read_sql(f"SELECT GAME_ID, PTS FROM {team}_{season_id}_game_ids", conn)
+                    game_ids['GAME_ID'] = game_ids['GAME_ID'].astype(str)
+                    pbp = pd.read_sql(f"SELECT gameId, actionType, description FROM {team}_{season_id}_pbp", conn)
+                    pbp['gameId'] = pbp['gameId'].astype(str)
+                    
+                    # 計算單場助攻傳導頻率
+                    ast_per_game = pbp[pbp['description'].str.contains('AST', na=False)].groupby('gameId').size().rename('Assists')
+                    merged = game_ids.merge(ast_per_game, left_on='GAME_ID', right_index=True)
+                    
+                    r, p_val = stats.pearsonr(merged['Assists'], merged['PTS'])
+                    sig = "(p < 0.001 ***)" if p_val < 0.001 else f"(p = {p_val:.4f})"
+                    print(f"[{team.upper()}] N = {len(merged)} games | Pearson r = {r:+.4f} | p-value = {p_val:.4e} {sig}")
+                except Exception as e:
+                    print(f"[{team.upper()}] Error: {e}")
+    except Exception as e:
+        print(f"DB Error: {e}")
+
+# =====================================================================
+# [學術解析] run_model_validation_experiment: 時間序列劃分與基準模型驗證模組
+# 目的：使用前 60 場比賽建構模型，後 22 場比賽 (Test Set) 進行預測，
+#       並與 Baseline 1 (球員歷史命中率) 及 Baseline 2 (球隊歷史平均得分) 比較 MAE 與 RMSE。
+# =====================================================================
+def run_model_validation_experiment(db_name="nba_master.db", season_id="22023"):
+    import sqlite3
+    print("\n=======================================================")
+    print(f"[MODEL VALIDATION EXPERIMENT] Train (60 games) vs Test (22 games)")
+    print("=======================================================")
+    teams = ['nuggets', 'warriors', 'celtics']
+    
+    try:
+        with sqlite3.connect(db_name) as conn:
+            for team in teams:
+                game_ids_df = pd.read_sql(f"SELECT GAME_ID FROM {team}_{season_id}_game_ids ORDER BY GAME_DATE", conn)
+                game_ids = game_ids_df['GAME_ID'].astype(str).tolist()
+                
+                train_games = set(game_ids[:60])
+                test_games = set(game_ids[60:])
+                
+                shots = pd.read_sql(f"SELECT GAME_ID, PLAYER_NAME, SHOT_MADE_FLAG, SHOT_TYPE, SHOT_ZONE FROM {team}_{season_id}_shots_with_zones", conn)
+                shots['GAME_ID'] = shots['GAME_ID'].astype(str)
+                shots['Pts_Value'] = np.where(shots['SHOT_TYPE'].str.contains('3'), 3, 2)
+                shots['Actual_Pts'] = shots['SHOT_MADE_FLAG'] * shots['Pts_Value']
+                
+                train_shots = shots[shots['GAME_ID'].isin(train_games)].copy()
+                test_shots = shots[shots['GAME_ID'].isin(test_games)].copy()
+                
+                team_mean_pts = train_shots['Actual_Pts'].mean()
+                player_ev = train_shots.groupby('PLAYER_NAME')['Actual_Pts'].mean().to_dict()
+                train_zone_ev = train_shots.groupby('SHOT_ZONE')['Actual_Pts'].mean().to_dict()
+                
+                y_true = test_shots['Actual_Pts'].values
+                y_pred_base2 = np.full_like(y_true, team_mean_pts, dtype=float)
+                y_pred_base1 = test_shots['PLAYER_NAME'].map(player_ev).fillna(team_mean_pts).values
+                
+                # [前瞻點估計 (Forward Point Prediction)]
+                # 定義：各投籃回合之預測值為空間分區條件期望收益：
+                # \hat{Y}_k \equiv g(Zone_k) = E[Points | Shot in Zone z_k]
+                # 若少數罕見分區無訓練記錄，則回退至球員整體平均 Baseline 1
+                mapped_zone = test_shots['SHOT_ZONE'].map(train_zone_ev)
+                y_pred_model = np.where(mapped_zone.notnull(), mapped_zone.values, y_pred_base1)
+                
+                mae_base2 = np.mean(np.abs(y_true - y_pred_base2))
+                mae_base1 = np.mean(np.abs(y_true - y_pred_base1))
+                mae_model = np.mean(np.abs(y_true - y_pred_model))
+                
+                rmse_base2 = np.sqrt(np.mean((y_true - y_pred_base2)**2))
+                rmse_base1 = np.sqrt(np.mean((y_true - y_pred_base1)**2))
+                rmse_model = np.sqrt(np.mean((y_true - y_pred_model)**2))
+                
+                impr = (mae_base2 - mae_model) / mae_base2 * 100
+                
+                # Paired bootstrap (B=5,000) for 95% CI on MAE reduction vs Baseline 2
+                rng = np.random.default_rng(42)
+                abs_err_base2 = np.abs(y_true - y_pred_base2)
+                abs_err_model = np.abs(y_true - y_pred_model)
+                n_test = len(y_true)
+                boot_idx = rng.integers(0, n_test, size=(5000, n_test))
+                boot_base2 = abs_err_base2[boot_idx].mean(axis=1)
+                boot_model = abs_err_model[boot_idx].mean(axis=1)
+                boot_impr = (boot_base2 - boot_model) / boot_base2 * 100
+                ci_low, ci_high = np.percentile(boot_impr, [2.5, 97.5])
+                
+                print(f"[{team.upper()}] Test Shots: {n_test} (22 games)")
+                print(f"  Baseline 2 (Team PPP):    MAE = {mae_base2:.4f}, RMSE = {rmse_base2:.4f}")
+                print(f"  Baseline 1 (Player FG%):  MAE = {mae_base1:.4f}, RMSE = {rmse_base1:.4f}")
+                print(f"  Spatial ESV Model (Ours): MAE = {mae_model:.4f}, RMSE = {rmse_model:.4f}")
+                print(f"  -> MAE Reduction: +{impr:.2f}% (95% Paired Bootstrap CI: [{ci_low:.2f}%, {ci_high:.2f}%])\n")
+    except Exception as e:
+        print(f"Validation Error: {e}")
+
 # [主程式進入點 (Main Execution Block)]
 if __name__ == '__main__':
     run_check()
     run_test_nba_api()
     run_test_shot_chart()
+    run_frequency_correlation_test()
+    run_model_validation_experiment()

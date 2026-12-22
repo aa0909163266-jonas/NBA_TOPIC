@@ -1,51 +1,157 @@
-傳球者 (Passer),終結者 (Shooter),連線次數,總創造期望值
-Draymond Green,Stephen Curry,114,137.405
-Chris Paul,Klay Thompson,91,100.979
-Stephen Curry,Klay Thompson,70,81.059
-Stephen Curry,Draymond Green,60,78.221
-Draymond Green,Klay Thompson,65,77.857
-Draymond Green,Jonathan Kuminga,54,72.222
-Stephen Curry,Jonathan Kuminga,52,70.23299999999999
-Brandin Podziemski,Jonathan Kuminga,51,65.43599999999999
-Chris Paul,Dario Saric,52,64.381
-Chris Paul,Jonathan Kuminga,48,62.455
-Stephen Curry,Andrew Wiggins,48,60.671
-Chris Paul,Stephen Curry,51,58.83
-Chris Paul,Trayce Jackson-Davis,39,54.379
-Draymond Green,Andrew Wiggins,42,54.349999999999994
-Klay Thompson,Trayce Jackson-Davis,38,52.973
-Brandin Podziemski,Klay Thompson,42,48.846
-Brandin Podziemski,Stephen Curry,40,46.455999999999996
-Chris Paul,Andrew Wiggins,36,44.973
-Stephen Curry,Kevon Looney,32,44.446
-Stephen Curry,Trayce Jackson-Davis,29,40.41
-Kevon Looney,Klay Thompson,32,37.282
-Jonathan Kuminga,Klay Thompson,33,36.894999999999996
-Andrew Wiggins,Stephen Curry,31,36.053
-Stephen Curry,Gary Payton II,25,33.771
-Jonathan Kuminga,Stephen Curry,28,32.314
-Klay Thompson,Kevon Looney,23,30.97
-Brandin Podziemski,Andrew Wiggins,26,30.79
-Kevon Looney,Andrew Wiggins,25,30.445
-Chris Paul,Brandin Podziemski,24,30.198999999999998
-Brandin Podziemski,Trayce Jackson-Davis,20,27.756
-Draymond Green,Brandin Podziemski,20,26.636
-Klay Thompson,Jonathan Kuminga,20,26.244999999999997
-Stephen Curry,Moses Moody,20,25.340999999999998
-Dario Saric,Klay Thompson,21,25.189
-Chris Paul,Moses Moody,20,24.671
-Kevon Looney,Stephen Curry,21,23.554
-Brandin Podziemski,Dario Saric,19,23.266
-Dario Saric,Andrew Wiggins,19,22.776
-Dario Saric,Brandin Podziemski,18,22.401999999999997
-Dario Saric,Jonathan Kuminga,17,22.116
-Jonathan Kuminga,Brandin Podziemski,17,21.919999999999998
-Klay Thompson,Draymond Green,17,21.529999999999998
-Stephen Curry,Brandin Podziemski,16,20.686999999999998
-Klay Thompson,Dario Saric,16,20.579
-Trayce Jackson-Davis,Klay Thompson,17,19.787
-Brandin Podziemski,Moses Moody,16,19.72
-Andrew Wiggins,Draymond Green,15,19.608999999999998
-Andrew Wiggins,Brandin Podziemski,15,18.432
-Andrew Wiggins,Klay Thompson,15,17.675
-Jonathan Kuminga,Andrew Wiggins,15,17.48
+傳球者 (Passer),終結者 (Shooter),連線次數,總創造期望值,共同在場分鐘數 (MIN),每36分鐘期望值 (Per 36 Min)
+Chris Paul,Dario Saric,52,61.315,534.365,4.131
+Chris Paul,Klay Thompson,91,97.205,902.19,3.879
+Draymond Green,Stephen Curry,114,130.891,1288.053,3.658
+Draymond Green,Jonathan Kuminga,54,67.022,699.288,3.45
+Chris Paul,Stephen Curry,51,54.068,599.3,3.248
+Chris Paul,Trayce Jackson-Davis,39,52.189,590.993,3.179
+Chris Paul,Jonathan Kuminga,48,57.637,687.392,3.019
+Draymond Green,Klay Thompson,65,71.949,883.828,2.931
+Stephen Curry,Trayce Jackson-Davis,29,38.658,474.808,2.931
+Stephen Curry,Gary Payton II,25,32.019,394.628,2.921
+Klay Thompson,Trayce Jackson-Davis,38,50.783,630.353,2.9
+Cory Joseph,Dario Saric,8,9.581,136.283,2.531
+Dario Saric,Draymond Green,7,8.224,117.952,2.51
+Chris Paul,Andrew Wiggins,36,40.211,590.868,2.45
+Draymond Green,Gary Payton II,12,15.01,232.433,2.325
+Lester Quiñones,Dario Saric,5,5.931,100.982,2.114
+Stephen Curry,Draymond Green,60,73.841,1288.053,2.064
+Stephen Curry,Jonathan Kuminga,52,64.977,1141.505,2.049
+Stephen Curry,Klay Thompson,70,79.745,1427.45,2.011
+Dario Saric,Trayce Jackson-Davis,10,13.531,243.532,2.0
+Brandin Podziemski,Jonathan Kuminga,51,58.922,1062.982,1.996
+Brandin Podziemski,Gary Payton II,10,12.695,234.003,1.953
+Draymond Green,Andrew Wiggins,42,49.588,917.0,1.947
+Brandin Podziemski,Klay Thompson,42,47.15,882.313,1.924
+Lester Quiñones,Moses Moody,5,5.79,112.432,1.854
+Draymond Green,Dario Saric,5,5.935,117.952,1.811
+Stephen Curry,Kevon Looney,32,41.818,849.872,1.771
+Kevon Looney,Draymond Green,9,10.469,216.195,1.743
+Brandin Podziemski,Stephen Curry,40,43.884,908.655,1.739
+Dario Saric,Jonathan Kuminga,17,21.296,442.44,1.733
+Lester Quiñones,Klay Thompson,6,7.091,150.282,1.699
+Cory Joseph,Klay Thompson,6,6.517,138.292,1.697
+Chris Paul,Draymond Green,11,13.938,303.753,1.652
+Dario Saric,Gary Payton II,8,9.402,205.813,1.645
+Chris Paul,Brandin Podziemski,24,28.009,614.088,1.642
+Dario Saric,Klay Thompson,21,22.673,497.968,1.639
+Brandin Podziemski,Trayce Jackson-Davis,20,26.004,574.173,1.63
+Kevon Looney,Klay Thompson,32,36.406,819.548,1.599
+Stephen Curry,Moses Moody,20,24.027,547.372,1.58
+Cory Joseph,Jonathan Kuminga,7,8.429,192.645,1.575
+Chris Paul,Gary Payton II,11,13.842,316.543,1.574
+Dario Saric,Andrew Wiggins,19,20.586,475.303,1.559
+Chris Paul,Moses Moody,20,22.481,520.787,1.554
+Kevon Looney,Andrew Wiggins,25,26.615,621.633,1.541
+Gary Payton II,Trayce Jackson-Davis,5,7.03,169.433,1.494
+Jonathan Kuminga,Gary Payton II,8,9.89,242.673,1.467
+Klay Thompson,Moses Moody,12,14.522,357.935,1.461
+Draymond Green,Brandin Podziemski,20,24.446,617.852,1.424
+Stephen Curry,Andrew Wiggins,48,57.167,1457.09,1.412
+Brandin Podziemski,Dario Saric,19,21.952,568.825,1.389
+Lester Quiñones,Trayce Jackson-Davis,4,5.095,132.89,1.38
+Cory Joseph,Brandin Podziemski,6,7.457,196.695,1.365
+Dario Saric,Brandin Podziemski,18,21.088,568.825,1.335
+Brandin Podziemski,Lester Quiñones,7,7.403,200.587,1.329
+Klay Thompson,Dario Saric,16,18.389,497.968,1.329
+Jonathan Kuminga,Lester Quiñones,6,6.96,189.183,1.324
+Trayce Jackson-Davis,Lester Quiñones,4,4.872,132.89,1.32
+Lester Quiñones,Jonathan Kuminga,6,6.908,189.183,1.315
+Gary Payton II,Brandin Podziemski,7,8.352,234.003,1.285
+Jonathan Kuminga,Trayce Jackson-Davis,12,15.814,450.893,1.263
+Brandin Podziemski,Moses Moody,16,18.9,545.522,1.247
+Brandin Podziemski,Andrew Wiggins,26,27.342,806.203,1.221
+Klay Thompson,Kevon Looney,23,27.522,819.548,1.209
+Dario Saric,Lester Quiñones,3,3.382,100.982,1.206
+Dario Saric,Kevon Looney,4,5.624,171.308,1.182
+Kevon Looney,Jonathan Kuminga,11,13.584,418.22,1.169
+Jonathan Kuminga,Klay Thompson,33,34.817,1081.223,1.159
+Lester Quiñones,Gui Santos,3,4.028,127.97,1.133
+Stephen Curry,Dario Saric,13,13.395,435.017,1.109
+Trayce Jackson-Davis,Moses Moody,8,9.963,330.855,1.084
+Jonathan Kuminga,Moses Moody,12,13.359,444.763,1.081
+Gary Payton II,Draymond Green,5,6.709,232.433,1.039
+Trayce Jackson-Davis,Klay Thompson,17,17.653,630.353,1.008
+Brandin Podziemski,Cory Joseph,5,5.487,196.695,1.004
+Jonathan Kuminga,Stephen Curry,28,30.618,1141.505,0.966
+Dario Saric,Moses Moody,9,10.119,378.585,0.962
+Kevon Looney,Dario Saric,4,4.534,171.308,0.953
+Kevon Looney,Stephen Curry,21,22.408,849.872,0.949
+Dario Saric,Chris Paul,13,14.067,534.365,0.948
+Gary Payton II,Jonathan Kuminga,6,6.32,242.673,0.938
+Draymond Green,Kevon Looney,4,5.624,216.195,0.936
+Andrew Wiggins,Moses Moody,8,8.799,338.473,0.936
+Dario Saric,Stephen Curry,10,11.172,435.017,0.925
+Draymond Green,Moses Moody,8,8.498,332.293,0.921
+Kevon Looney,Lester Quiñones,3,3.398,134.988,0.906
+Trayce Jackson-Davis,Stephen Curry,12,11.931,474.808,0.905
+Trayce Jackson-Davis,Brandin Podziemski,14,14.136,574.173,0.886
+Jonathan Kuminga,Andrew Wiggins,15,16.166,674.028,0.863
+Klay Thompson,Jonathan Kuminga,20,25.807,1081.223,0.859
+Gary Payton II,Klay Thompson,6,6.883,290.028,0.854
+Moses Moody,Gary Payton II,4,5.01,211.657,0.852
+Andrew Wiggins,Stephen Curry,31,34.413,1457.09,0.85
+Gary Payton II,Stephen Curry,8,9.302,394.628,0.849
+Dario Saric,Cory Joseph,3,3.209,136.283,0.848
+Klay Thompson,Draymond Green,17,20.216,883.828,0.823
+Moses Moody,Klay Thompson,7,7.786,357.935,0.783
+Trayce Jackson-Davis,Cory Joseph,2,2.572,118.67,0.78
+Kevon Looney,Moses Moody,6,6.543,304.77,0.773
+Brandin Podziemski,Chris Paul,12,13.023,614.088,0.763
+Jonathan Kuminga,Kevon Looney,7,8.784,418.22,0.756
+Andrew Wiggins,Dario Saric,9,9.955,475.303,0.754
+Stephen Curry,Brandin Podziemski,16,18.935,908.655,0.75
+Brandin Podziemski,Draymond Green,11,12.838,617.852,0.748
+Andrew Wiggins,Brandin Podziemski,15,16.68,806.203,0.745
+Moses Moody,Lester Quiñones,2,2.3,112.432,0.736
+Andrew Wiggins,Draymond Green,15,18.733,917.0,0.735
+Brandin Podziemski,Kevon Looney,9,11.062,548.958,0.725
+Kevon Looney,Brandin Podziemski,10,11.02,548.958,0.723
+Chris Paul,Kevon Looney,7,7.726,400.023,0.695
+Jonathan Kuminga,Brandin Podziemski,17,20.168,1062.982,0.683
+Kevon Looney,Chris Paul,7,7.483,400.023,0.673
+Jonathan Kuminga,Draymond Green,11,12.867,699.288,0.662
+Trayce Jackson-Davis,Andrew Wiggins,7,8.696,481.305,0.65
+Moses Moody,Brandin Podziemski,8,9.289,545.522,0.613
+Moses Moody,Trayce Jackson-Davis,4,5.624,330.855,0.612
+Klay Thompson,Gary Payton II,4,4.905,290.028,0.609
+Trayce Jackson-Davis,Gary Payton II,2,2.812,169.433,0.597
+Klay Thompson,Cory Joseph,2,2.283,138.292,0.594
+Andrew Wiggins,Trayce Jackson-Davis,6,7.907,481.305,0.591
+Draymond Green,Trayce Jackson-Davis,3,3.689,225.873,0.588
+Andrew Wiggins,Klay Thompson,15,16.799,1045.972,0.578
+Trayce Jackson-Davis,Jonathan Kuminga,6,7.199,450.893,0.575
+Jonathan Kuminga,Dario Saric,6,6.879,442.44,0.56
+Andrew Wiggins,Chris Paul,8,9.17,590.868,0.559
+Andrew Wiggins,Gary Payton II,2,2.369,157.238,0.542
+Moses Moody,Andrew Wiggins,5,5.066,338.473,0.539
+Klay Thompson,Andrew Wiggins,13,15.501,1045.972,0.534
+Moses Moody,Jonathan Kuminga,6,6.446,444.763,0.522
+Moses Moody,Kevon Looney,3,4.218,304.77,0.498
+Gary Payton II,Kevon Looney,2,2.283,165.48,0.497
+Klay Thompson,Brandin Podziemski,11,11.89,882.313,0.485
+Stephen Curry,Chris Paul,8,8.078,599.3,0.485
+Moses Moody,Dario Saric,4,5.064,378.585,0.482
+Andrew Wiggins,Jonathan Kuminga,8,8.749,674.028,0.467
+Lester Quiñones,Kevon Looney,2,1.69,134.988,0.451
+Gary Payton II,Moses Moody,2,2.622,211.657,0.446
+Jonathan Kuminga,Cory Joseph,2,2.369,192.645,0.443
+Moses Moody,Stephen Curry,6,6.451,547.372,0.424
+Lester Quiñones,Brandin Podziemski,2,2.283,200.587,0.41
+Klay Thompson,Chris Paul,9,10.249,902.19,0.409
+Draymond Green,Chris Paul,3,3.385,303.753,0.401
+Trayce Jackson-Davis,Chris Paul,6,6.499,590.993,0.396
+Gui Santos,Lester Quiñones,2,1.353,127.97,0.381
+Trayce Jackson-Davis,Dario Saric,2,2.559,243.532,0.378
+Moses Moody,Draymond Green,3,3.472,332.293,0.376
+Gary Payton II,Chris Paul,3,2.775,316.543,0.316
+Klay Thompson,Stephen Curry,10,11.371,1427.45,0.287
+Gary Payton II,Andrew Wiggins,1,1.166,157.238,0.267
+Cory Joseph,Trayce Jackson-Davis,1,0.877,118.67,0.266
+Klay Thompson,Lester Quiñones,1,1.085,150.282,0.26
+Gary Payton II,Dario Saric,1,1.406,205.813,0.246
+Jonathan Kuminga,Chris Paul,4,4.33,687.392,0.227
+Trayce Jackson-Davis,Draymond Green,1,1.406,225.873,0.224
+Kevon Looney,Gary Payton II,1,0.877,165.48,0.191
+Andrew Wiggins,Kevon Looney,1,1.406,621.633,0.081
+Moses Moody,Chris Paul,1,1.166,520.787,0.081
